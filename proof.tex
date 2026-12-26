@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Two transiting planets and a shared stellar limb},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}EXOPLANETS \quad / \quad TRANSIT PHOTOMETRY}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\huge\bfseries\color{ink}Two transiting planets and a shared stellar limb\par}
+\medskip
+{\large Xinglang Zhang \quad and \quad Zhiqing Cui}\par
+Independent Researcher \hfill Hong Kong University of Science and Technology
+\subt{1 \quad How much do two chords tell us about planet radii?}
+
+Observe two separate transits in one band on the same quiet star. Similar planetary sizes within a system are of observational interest. Does a second light curve still pin down the absolute planet-to-star radius ratios when their difference is small? The possible gain comes from sampling the \emph{same} radial brightness with different occulting disks.
+
+Use a star of radius one. Write $\mu=\sqrt{1-r^2}$ at projected stellar radius $r$. The intensity $I:[0,1]\to[1/2,2]$ is nondecreasing, 4-Lipschitz and normalized by
+\[
+  2\int_0^1 \mu I(\mu)\dd\mu=1 .
+\]
+There is no light outside the star. The two planets are dark disks with radii
+\[
+  1/10\le k_1<k_2\le1/5,\qquad g\le k_2-k_1\le2g,
+  \qquad 0<g\le1/32.
+\]
+For each independently take $1\le T\le2$, $1/3\le q\le1/2$ and set
+\[
+ v^2=\frac{4k}{T^2(1-q^2)},\qquad b^2=(1+k)^2-v^2T^2,\qquad
+ z(t)=\sqrt{b^2+v^2t^2}.
+\]
+The trajectory is rectilinear. Each time origin is known, each speed and impact parameter is unknown. The contacts at positive times are $qT$ and $T$. The fractional loss of light at every real time is
+\[
+ L(t)=\frac1\pi\int_{|X|\le1,\ |X-(vt,b)|\le k}
+           I(\sqrt{1-|X|^2})\,\dd^2 X .
+\]
+No exposures, orbital constraints between events, spots or dilution enter this idealization.
+
+For a pair of systems both in the displayed class at gap $g$, a tilde denotes the second system. Define
+\[
+ M(\epsilon,g)=\sup\left\{\max_{j=1,2}|k_j-\tilde k_j|:
+                    \max_{j=1,2}\|L_j-\tilde L_j\|_\infty\le\epsilon\right\}.
+\]
+\textbf{Open question.} Find its sharp order uniformly for small $\epsilon$ and all allowed $g$. In particular is it comparable, up to absolute positive constants, to
+\[
+ \boxed{\displaystyle\min\{\epsilon^{2/5},\,\epsilon^{3/4}+\epsilon/g\}\ ?}
+\]
+\page{2 \quad Partial results and a lower bound}
+\textbf{Theorem.} With absolute constants and all sufficiently small $\epsilon>0$,
+\[
+ c\epsilon^{3/4}\ \le\ M(\epsilon,g)\ \le\
+ C\min\{\epsilon^{2/5},\,\epsilon^{3/4}/g\}.
+\]
+Thus the order at each fixed gap is $\epsilon^{3/4}$. If corresponding contact times agree between systems, the second upper bound improves to $C\epsilon/g$. The first upper bound uses just one transit. All these claims are for the idealized deterministic error above.
+
+\subt{A common change of scale}
+Start with $I=1$, $k_1=1/8$, $k_2=k_1+3g/2$, $T=3/2$, $q=2/5$ for both transits. Multiply both sets of $(k,b,v)$ by $s=1-h$, $h>0$ small. The new parameters remain admissible uniformly in $g$. Indeed the new times follow continuously from $s^2z(t)^2=(1\pm sk)^2$ at simple roots, and $s\cdot3g/2$ lies in the required interval.
+
+Put $X_0=\mu^2=1-r^2$, $d=1-s^2$, $w=(4h)^{2/3}$. The fictitious intensity $s^{-2}\mathbf1_{X_0\ge d}$ on the unit star reproduces both original light curves exactly by dilation. Instead use
+\[
+  \tilde I(\mu)=s^{-2}\left[1-\frac{2d}w(1-X_0/w)_+\right].
+\]
+Its integral in $X_0$ is one, it is nondecreasing in $\mu$, and its Lipschitz constant is at most $4d/(s^2w^{3/2})<4$ for small $h$. Its values converge uniformly to one.
+
+For a stellar ring of radius $r$ the occulted fraction is
+\[
+ P(r,z,k)=\pi^{-1}\arccos\!\left[
+    \frac{r^2+z^2-k^2}{2rz}\right]_{[-1,1]},
+\]
+where the argument is clipped before taking the angle. Near $X_0=0$, this is uniformly $1/2$-Hölder in $X_0$ since $z$ stays bounded away from zero and we may restrict to bounded $z$. Both replacement and fictitious profiles subtract the same mass $s^{-2}d$ supported in $[0,w]$ from $s^{-2}$. Subtract $P(1,z,k)$ from the kernel. The error is $O(d\sqrt w)=O(h^{4/3})$ uniformly, while at least one radius changes by $h/8$. Choose $h$ a small constant times $\epsilon^{3/4}$.
+
+This construction moves the contact times. It leaves the ratio between planet sizes unchanged, so the lower bound refers to the individual radii in stellar units.
+\page{3 \quad Local form of the light curves}
+Work with $F=\pi L$, the inward stellar depth $x=1-r$, $f(x)=I(\sqrt{x(2-x)})$, and the variables
+\[
+  \lambda=\frac{k}{1+k},\quad y=\frac{1-t^2/T^2}{1-q^2},\quad
+  A=1+k-z,\qquad y=y_\lambda(A)=\frac A{2\lambda}-\frac{1-\lambda}{4\lambda}A^2 .
+\]
+Write $F_\lambda(y;f)$ for the curve. The uniform disk response $U_\lambda(y)=F_\lambda(y;1)$ vanishes at $y=0$ and has derivative on $0<y<1$
+\[
+ U'_\lambda(y)=\frac{8\lambda^2\sqrt{y(1-y)}}{1-4\lambda(1-\lambda)y}.
+\]
+Indeed overlap area decreases with $z$ at the common chord length $4k\sqrt{y(1-y)}/z$, and $z_y=-2k/z$. Beyond $y=1$ the uniform response is $\pi k^2$. Thus with $\rho=k/(1-k)$ the leading outer and inner terms, after subtraction of the appropriate constant, are
+\[
+ (16/3)\lambda^2 y_+^{3/2},\qquad -(16/3)\rho^2(1-y)_+^{3/2},
+\]
+each with remainder $O(\mathrm{distance}^{5/2})$.
+
+The full operator integrates $2r$ times the occulted angle from the formula for $P$ against $f(x)\dd x$ (angle $=\pi P$). For $\max(0,A-2k)<x<A$ its kernel factors as
+\[
+ \sqrt{A-x}\sqrt{2k-A+x}\,J_\lambda(A,x),\quad
+ J_\lambda=2\sqrt{r/z}\,\frac{\arccos(1-D)}{\sqrt{2D}},\quad
+ D=\frac{(A-x)(2k-A+x)}{2rz}.
+\]
+Outside that interval the kernel vanishes. Indeed $b>k$ and the ring never lies fully inside the planet. The quotient extends smoothly at zero. Both $r$ on the integration region and $z$ are bounded away from zero, with $D$ bounded strictly below 2, so the smooth factors have uniform derivative bounds.
+
+Write $f=f(0)+p$, with $|p(x)|\le C\sqrt x$, $|p'(x)|\le C/\sqrt x$ almost everywhere on the sampled region. The outer contribution from $p$ at $y$ small is $O(y_+^2)$ with first derivative $O(y_+)$ by direct integration. At inner contact split with a smooth cutoff equal to one near $x=0$ and zero for $x\ge a$, with $a$ fixed much smaller than $2k$. We give the necessary estimates on both pieces next.
+\page{4 \quad Detecting both contact times}
+Near inner contact put $u=1-y$ and $d(u)=2k-A$, a smooth function with $d(0)=0$ and $d'(0)>0$. In the cutoff piece for $p$, the moving factor is $\sqrt{(x+d(u))_+}$. On any window $|u|\le C_0 w$ subtract a quadratic with error $O_{C_0}(w^2)$. Indeed $x\le C_1 w$ contributes $O(w^2)$ by size. On $x>C_1 w$, for $C_1$ large, Taylor expansion under the integral has third derivative bounded by $Cx^{-5/2}\sqrt x$ including smooth factors. Integration gives remainder $O(w^2)$. The polynomial can depend on the window.
+
+The other piece has a smooth amplitude times $\sqrt{(A-x)_+}$ integrated against a Lipschitz function with cutoff away from zero. As a function of $A$ it is uniformly $C^{2,1/2}$. Differentiate once moving a derivative onto the density by integration by parts, then once on the kernel. The singular kernel $(A-x)_+^{-1/2}$ has $L^1$ translation modulus $O(\sqrt{|\Delta A|})$ on bounded intervals, by splitting at $2|\Delta A|$. The same holds away from both contacts for the full integral, locally with constants depending on contact distance. These arguments apply after smooth changes of time as well.
+
+In particular the positive contact times are identifiable without any assumed timing information. The outer time is the support endpoint. At the inner time a nonzero one-sided $3/2$ power remains after third differences, while every other positive interior time has third differences $O(w^{5/2})$. The leading coefficients in $y$ give $f(0)\lambda^2$ and $f(0)\rho^2$. Their ratio gives $k$ uniquely. By compactness of the parameters and of the intensities in uniform norm and continuity of all the integrals, close curves have uniformly close times and radii.
+
+\subt{A quantitative localization argument}
+At either positive contact $t_0$ take $s=t_0-t$ at the outer one and $s=t-t_0$ at the inner one. On $|s|\le C_0w$ we have, uniformly,
+\[
+  F(t)=P_2(s)+B s_+^{3/2}+O_{C_0}(w^2),\qquad
+  0<c\le |B|\le C.
+\]
+Here $P_2$ has degree at most two. The two absolute coefficients are respectively $(16/3)f(0)$ times
+\[
+ \lambda^2\left[\frac{2}{T(1-q^2)}\right]^{3/2},
+ \quad
+ \rho^2\left[\frac{2q}{T(1-q^2)}\right]^{3/2}.
+\]
+\page{5 \quad Recovering a common primitive}
+Write $\Delta$ for the signed difference of corresponding contact times. If $|\Delta|\ge\sqrt\epsilon$, take $w=|\Delta|$. In $s/w\in[-3,3]$, the two translated powers with centers 0 and $\pm1$ are linearly independent modulo quadratics, by their distinct singularities. The distance of their weighted difference from quadratics is uniformly positive by compactness of the coefficient ranges. This contradicts $c w^{3/2}\le C(w^2+\epsilon)$ for sufficiently small $\epsilon$, since $w\to0$ and $\epsilon\le w^2$.
+
+Now take $w=\sqrt\epsilon$. For shifts $|\xi|\le1$, the quotient norm modulo quadratics of
+\[
+ B r_+^{3/2}-\tilde B(r-\xi)_+^{3/2},\qquad -3\le r\le3,
+\]
+is at least $c(|B-\tilde B|+|\xi|)$. For shifts bounded away from zero this follows as before. For small shifts use the uniform first-order expansion with derivative $-3r_+^{1/2}/2$ and the independence of the two powers modulo quadratics. Consequently
+\[
+   |T-\tilde T|+|q-\tilde q|\le C\tau,\quad
+   \tau=\epsilon^{3/4},\qquad |k-\tilde k|\le C\epsilon^{1/4}.
+\]
+The radius bound follows by taking the coefficient ratio. We improve it below.
+
+\subt{The outer operator}
+On a fixed sufficiently small interval $0\le A\le A_0$ write
+\[
+ V_\lambda f(A)=F_\lambda(y_\lambda(A);f)
+  =\int_0^A\sqrt{A-x}\ H_\lambda(A,x) f(x)\dd x,\qquad
+ Bf(A)=\int_0^A\sqrt{A-x}\ f(x)\dd x .
+\]
+Here $H_\lambda$ is smooth and strictly positive by page 3. There is a bounded invertible
+\[
+ R_\lambda Z(A)=H_\lambda(A,A)Z(A)+\int_0^A K_\lambda(A,x) Z(x)\dd x
+ \qquad\text{such that}\quad V_\lambda=R_\lambda B.
+\]
+Its kernels and those of its inverse are smooth including parameter dependence. To see this, subtract the diagonal term and write $H_\lambda(A,x)-H_\lambda(A,A)=(A-x)H_1(A,x)$. The integral kernel is specified on the next page. The same identities hold for finite signed measures, in particular for a unit atom $\delta_0$ with $B\delta_0(A)=\sqrt A$.
+\page{6 \quad Two different radii as a consistency test}
+At fixed $A$ set $\psi(x)=(A-x)^{3/2}H_1(A,x)$ and
+\[
+ K_\lambda(A,t)=\frac2\pi\int_t^A\frac{\psi''(x)}{\sqrt{x-t}}\,\dd x .
+\]
+This is smooth by $x=t+(A-t)v$ and the integrability of $v^{-1/2}(1-v)^{-1/2}$. Interchange integrations and use
+$\int_s^x\sqrt{t-s}/\sqrt{x-t}\,\dd t=\pi(x-s)/2$
+to recover $\psi(s)$. Invert $R_\lambda$ by dividing by the diagonal and using the Volterra series. Smoothness follows also by rescaling the iterated integrals to ordered simplexes. Each fixed derivative costs a polynomial in the iteration index against a factorial denominator.
+
+Write $\nu=\lambda e^h=\tilde\lambda$, and define
+\[
+ \phi(A)=A_\nu(y_\lambda(A)),\quad A_\nu(y)=1+k(\nu)-\sqrt{(1+k(\nu))^2-4k(\nu)y},
+ \qquad
+ D_{\lambda,h}Z=R_\lambda^{-1}[(R_\nu Z)\circ\phi] .
+\]
+Here $k(\nu)=\nu/(1-\nu)$. Use smaller intervals if needed. We have
+$\phi(A)=e^h A+O(|h|A^2)$, $\partial_\lambda\phi=O(|h|A^2)$, with $h$ held fixed. The two transits imply, with $Z=B\tilde f$,
+\[
+ \|Bf-D_{\lambda_j,h_j} Z\|_\infty\le C\eta,\qquad
+ \eta=\epsilon+\tau ,
+\]
+or $\eta=\epsilon$ for matching times. Indeed the changes of $y$ are $O(\tau)$ on bounded time windows, with uniformly bounded first derivatives of the curves. The latter also follows from the area of the symmetric difference of translated disks.
+
+\subt{Two expansions}
+Write $Z_0=B1=(2/3)A^{3/2}$ and $W=(D_{\lambda,h}Z-Z)/Z_0$. Uniformly for $h$ small,
+\[
+ \partial_h W=2e^{2h}\tilde f(0)+O(\sqrt A),\qquad
+ \partial_\lambda W=\tilde f(0)\,h A\left[-12/5+O(|h|+\sqrt A)\right].
+\]
+The second estimate is the essential separation of the two probes. The leading constant is independent of the shape of the stellar profile.
+\page{7 \quad Proof of the separation estimates}
+Composition and change of variable in the integrals give
+\[
+ D_{\lambda,h}Z(A)=m(A)Z(\phi(A))+
+          \int_0^{\phi(A)} n(A,x)Z(x)\dd x ,
+\]
+with smooth parameter-dependent coefficients, $m(0)=e^{h/2}$ by the ratio of diagonal factors at zero, and $m=1$, $n=0$ at $h=0$. Hence
+$\partial_\lambda m=O(|h|A)$ and $\partial_\lambda n=O(|h|)$.
+For $Z=B(\tilde f-\tilde f(0))$ one has $Z=O(A^2)$, $Z'=O(A)$, directly by the integral. Its contribution after division by $Z_0$ is therefore $O(\sqrt A)$ in the first derivative on page 6 and $O(|h|A^{3/2})$ in the second.
+
+For $Z=Z_0$, the normalized expression is smooth down to $A=0$ by rescaling the integral. Its constant term is $e^{2h}-1$. At $h=0$ differentiate the uniform disk response at fixed $y$ using page 3. The relative derivative is
+\[
+ \frac{\partial_{\log\lambda}U_\lambda(y)}{U_\lambda(y)}
+  =2+\tfrac35\,4\lambda(1-2\lambda)y+O(y^2)
+  =2+\tfrac65(1-2\lambda)A+O(A^2).
+\]
+Applying $R_\lambda^{-1}$ to this derivative of $U$ and dividing by $Z_0$ keeps these two coefficients. Indeed the constant multiplies $R_\lambda Z_0$, while multiplying by $A$ commutes with the diagonal and the integral commutator gives $O(A^2 Z_0)$. Smooth Taylor expansion proves the second formula on page 6.
+
+\subt{Eliminating the unknown profile}
+Put $\ell=\lambda_2-\lambda_1\asymp g$. Take a small fixed $A_*>0$. Evaluate $W(\lambda_2,h_2)-W(\lambda_1,h_1)$ at $A=A_*$ and $A=A_*/2$. Each evaluation is $O_{A_*}(\eta)$ by page 6. Vary $h$ first at $\lambda_1$, then $\lambda$ at $h_2$. With unknowns $(h_2-h_1,\ell h_2 A_*)$ the coefficient rows, divided by $\tilde f(0)$, are
+\[
+ \left(2,\ -\tfrac{12}5\,\tfrac{A}{A_*}\right)
+       + O(\sqrt{A_*}+|h_1|+|h_2|).
+\]
+The limiting determinant is $12/5$. Choose $A_*$ small and then $\epsilon$ small by page 5. Inversion gives $\max |h_j|\le C\eta/g$, proving the two-planet bound.
+\page{8 \quad A sharper bound from one chord}
+Here we retain the small timing differences. The strong cancellation needed at inner contact comes from observing the outer contact of the same transit. Use $\nu=\lambda e^h$ as above. At a common physical time
+\[
+ \tilde y=y+\alpha+\beta y,\qquad |\alpha|+|\beta|\le C\tau .
+\]
+With the \emph{unshifted} outer coordinate $A$, we claim that there is an $m=O(\tau)$ such that the signed measure
+\[
+ G=\big[f-\tilde f-(e^{2h}-1)\tilde f(0)\big]\dd x-m\delta_0
+\]
+satisfies on a fixed small interval
+\[
+ |BG(A)|\le C(\epsilon+|h|A^2+\tau A).
+ \tag{1}
+\]
+Indeed page 7 gives
+\[
+ D_{\lambda,h} B\tilde f-B\tilde f
+   =(e^{2h}-1)\tilde f(0)Z_0+O(|h|A^2).
+\]
+The remaining time shift in $F_\nu(y;\tilde f)$ contributes
+\[
+ 8\nu^2\tilde f(0)\alpha\sqrt y +O(\tau y+\tau^{3/2})
+ =\frac{8\nu^2\tilde f(0)\alpha}{\sqrt{2\lambda}}\sqrt A
+     +O(\tau A+\tau^{3/2}).
+\]
+Use the uniform disk derivative with its square-root modulus and the outer remainder derivative on page 3, including a possible crossing of the support edge. Applying $R_\lambda^{-1}$ just divides the leading coefficient by $H_\lambda(0,0)$, up to $O(\tau A^{3/2})$. Since $\tau^{3/2}\le\epsilon$, this proves (1).
+
+\subt{An inner-contact contrast}
+Define $\mathcal D_w P=P(4w)-3P(3w)+3P(2w)-P(w)$ and
+\[
+ \mathcal C_w P=\mathcal D_{2w}P-\sqrt2\,\mathcal D_w P .
+\]
+It kills quadratics and $\sqrt u$ and has
+$\mathcal C_w u^{3/2}=c_* w^{3/2}$ with $c_*\ne0$ by the strict sign of the third derivative. Use $u=1-y$ on the partial-overlap side and $w=\epsilon^{2/5}$. All samples stay a distance comparable to $w$ from the inner contact, even after the shift. We show that the contrast isolates the discrepancy of the inner coefficients to $O(\epsilon+|h|w^2)$.
+\page{9 \quad Transporting outer information to inner contact}
+Use page 4's smooth cutoff $\chi$ with support in $[0,a)$ where (1) holds. The part of the actual difference of curves with $1-\chi$ has contrast $O(w^{5/2})$ by page 4 and the affine change of $y$. The remaining kernel is
+\[
+ K_\lambda(u,x)=\chi(x) M_\lambda(u,x)\sqrt{x+d_\lambda(u)},\qquad
+  d_\lambda(u)=2k-A_\lambda(1-u),
+\]
+where $M$ is smooth and $d_\lambda(u)\asymp u$. We apply the contrast to the difference of the integrals of this kernel and the shifted one for $\nu$.
+
+\subt{Contribution from the measure $G$}
+Write $\psi(x)=\mathcal C_w K_\lambda(\cdot,x)$. It vanishes near $a$, and
+\[
+ |\psi''(x)|\le Cw^3(x+w)^{-9/2}.
+\]
+This follows by integrating third derivatives in $u$ over the difference cubes at distances $u\asymp w$. Page 6's identity yields
+\[
+ \left|\int\psi\,\dd G\right|
+ \le C\int_0^a |BG(t)|\int_t^a
+            \frac{|\psi''(x)|}{\sqrt{x-t}}\,\dd x\,\dd t
+ \le C\int_0^a(\epsilon+|h|t^2+\tau t)\frac{w^3}{(t+w)^4}\dd t
+ \le C(\epsilon+|h|w^2+\tau w).
+\]
+The atom $m\delta_0$ subtracted on page 8 contributes only $O(\tau w^{3/2})$ when restored, since the contrast kills the leading square root.
+
+\subt{Changing the radius at the same coordinate}
+For $\tilde p=\tilde f-\tilde f(0)$,
+\[
+ \left|\mathcal C_w \int(K_\lambda-K_\nu)\tilde p\,\dd x\right|
+ \le C |h|w^3\int_0^a(x+w)^{-5/2}\sqrt x\,\dd x
+ \le C|h|w^2 .
+\]
+Indeed $\partial_\lambda d_\lambda(u)=O(u)$, so taking one parameter derivative in the kernel preserves the third-derivative estimate in $u$. It remains to handle a timing displacement and constant profiles.
+\page{10 \quad Removing a timing displacement}
+The shifted kernel for $\nu$ is evaluated at
+$\tilde u=u-\alpha-\beta+\beta u$.
+On the sample interval, the second $u$ derivative of the cutoff integral against $\tilde p$ is $O(1+|\log w|)$ since it is bounded by
+\[
+ C\int_0^a \sqrt x\,(x+w)^{-3/2}\dd x .
+\]
+The first derivative is uniformly bounded. The change of the integral under the affine shift is therefore a constant up to $O(\tau w(1+|\log w|))$ on the interval. This follows by integrating the first derivative along the shift, freezing it at $u=w$ and replacing the shift length by its constant part. The contrast removes that constant.
+
+For the uniform component we can restore $1-\chi$ in each term with error $O(w^{5/2})$ in the contrast. By page 3, the shifted leading power obeys
+\[
+   \tilde u^{3/2}=u^{3/2}-\tfrac32(\alpha+\beta)\sqrt u
+              +O(\tau w^{3/2}+\tau^2 w^{-1/2}).
+\]
+Here the coefficient of $\sqrt u$ can be large compared with the target photometric error, which motivates the second scale of the contrast.
+
+Combining the constant term of page 8 with the two uniform components gives the unshifted expression
+$\tilde f(0)(e^{2h}U_\lambda-U_\nu)$.
+Since $w^{5/2}=\epsilon$, $\tau w(1+|\log w|)=O(\epsilon)$ and $\tau^2 w^{-1/2}=O(\epsilon)$, the data error and the preceding estimates imply
+\[
+ \frac{16}3 |c_*|\,\tilde f(0)
+ \left|e^{2h}\frac{\lambda^2}{(1-2\lambda)^2}
+      -\frac{\nu^2}{(1-2\nu)^2}\right|w^{3/2}
+ \le C(\epsilon+|h| w^2).
+\]
+The absolute difference on the left is bounded below by $c|h|$, since $\nu=e^h\lambda$ and $\lambda$ stays in a compact positive interval below $1/2$. Absorbing the smaller term gives $|h|\le C\epsilon^{2/5}$, proving the theorem. \hfill$\square$
+
+\subt{Remaining gap}
+The two-transit estimate charges the full timing uncertainty before dividing by $g$. A common dilation does not suggest such an amplification. Conversely, matching a small change of radius by a change in the stellar profile would have to work along both chords, including after full entry. None of the estimates gives a sharp cost for doing so as the gap tends to zero.
+\page{11 \quad Checks and literature context}
+\includegraphics[width=\linewidth]{transit.png}
+
+{\small The lower-bound construction at $g=1/64$. The left panel uses the original $T$ and marks the original contacts. The right panel shows sampled maxima on grids refined near both tangencies. These computations illustrate the bound and do not certify the supremum.}
+
+The algebra checker tests the geometry, the separation coefficient, the Abel normalization, the two-scale contrast and power balances. A separate calculation uses the lens area from two circular sectors and two triangles, then directly integrates a limb-darkened disk and the common scale example. For $h=10^{-6}$ the sampled peak change for $k_2=19/128$ is about $2.21\cdot10^{-9}$ in fractional loss.
+
+\subt{Related primary work}
+Seager and Mallén-Ornelas, \href{https://arxiv.org/abs/astro-ph/0206228v1}{astro-ph/0206228}, derive a transit solution under negligible limb darkening and a circular orbit. Morris, Agol, Hebb and Hawley, \href{https://arxiv.org/abs/1807.04886v1}{arXiv:1807.04886}, examine ingress and egress timing for radii on spotted stars, including the role of other orbital and limb information.
+
+Aronson and Piskunov, \href{https://arxiv.org/abs/1803.05327v1}{arXiv:1803.05327}, use shape constraints in intensity reconstruction with orbital inputs. Verma et al., \href{https://arxiv.org/abs/2410.07636v1}{arXiv:2410.07636}, study regularization in intensity inference. Hippke, Agol and Heller, \href{https://arxiv.org/abs/2612.22018v1}{arXiv:2612.22018}, integrate over quadratic limb darkening in Bayesian transit fitting.
+
+Weiss and Petigura, \href{https://arxiv.org/abs/1908.05833v3}{arXiv:1908.05833}, investigate the observational tendency for similar sizes among Kepler planets in the same system. The present problem concerns conditioning for a pair of ideal observations. It makes no inference about that population.
+
+We have not located the joint modulus in these sources. The class, question and bounds in this note are our proposed formulation.
+\end{document}

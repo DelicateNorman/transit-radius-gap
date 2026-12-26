@@ -1,0 +1,17 @@
+geometry, contact powers, determinant, dual kernel, contrast and layer: OK
+11 altered inputs rejected: area_prefactor, leading_contact, outer_derivative, determinant, shift_power, contrast_scale, layer_power, layer_factor, layer_width_base, dual_pi_factor, sqrt_multiplier_squared
+k         relative contact errors (outer, inner)     scaled derivative error
+0.100     -1.016528926e-13  -5.962962963e-13      1.316818718e-13
+0.150     -2.778827977e-14  -7.982698962e-13      1.821338750e-13
+0.200      3.333333333e-14  -1.050000000e-12      2.114285714e-13
+shifted inner contrast ratio for I=0.8+0.3 mu (target 1)
+0.001 1.05659212083
+1.0e-5 1.003050467686
+1.0e-7 1.000279544741
+h         sampled errors, gap parameter g=1/64       max/h^(4/3)
+1e-03     1.6573938099e-05   1.8339334175e-05      0.183393342
+1e-04     8.5987238663e-07   9.5017245009e-07      0.204708449
+1e-05     4.2024424931e-08   4.6424630893e-08      0.215484048
+1e-06     1.9968107221e-09   2.2057530130e-09      0.220575301
+1e-07     9.3684936142e-11   1.0348655730e-10      0.222955029
+1e-08     4.3700894198e-12   4.8272883450e-12      0.224062877

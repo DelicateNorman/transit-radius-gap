@@ -1,0 +1,13 @@
+{
+  "area_prefactor": "8",
+  "leading_contact": "16/3",
+  "outer_derivative": "6/5",
+  "determinant": "12/5",
+  "shift_power": "3/4",
+  "contrast_scale": "2/5",
+  "layer_power": "2/3",
+  "layer_factor": "2",
+  "layer_width_base": "4",
+  "dual_pi_factor": "2",
+  "sqrt_multiplier_squared": "2"
+}
