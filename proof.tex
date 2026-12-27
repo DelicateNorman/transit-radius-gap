@@ -10,7 +10,7 @@
 pdftitle={Two transiting planets and a shared stellar limb},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}EXOPLANETS \quad / \quad TRANSIT PHOTOMETRY}
-\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 27 December 2026}
 \fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
 \newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
@@ -55,17 +55,18 @@ For a pair of systems both in the displayed class at gap $g$, a tilde denotes th
  M(\epsilon,g)=\sup\left\{\max_{j=1,2}|k_j-\tilde k_j|:
                     \max_{j=1,2}\|L_j-\tilde L_j\|_\infty\le\epsilon\right\}.
 \]
-\textbf{Open question.} Find its sharp order uniformly for small $\epsilon$ and all allowed $g$. In particular is it comparable, up to absolute positive constants, to
+\textbf{Remaining open question.} Is there an absolute $C$ such that, uniformly for all sufficiently small $\epsilon>0$ and $\epsilon^{3/5}\le g\le1/32$,
 \[
- \boxed{\displaystyle\min\{\epsilon^{2/5},\,\epsilon^{3/4}+\epsilon/g\}\ ?}
+ \boxed{M(\epsilon,g)\le C(\epsilon^{3/4}+\epsilon/g)\ ?}
 \]
+The lower bound is now proved for the entire proposed law. The smaller gaps are settled by the single-transit upper estimate.
 \page{2 \quad Partial results and a lower bound}
 \textbf{Theorem.} With absolute constants and all sufficiently small $\epsilon>0$,
 \[
- c\epsilon^{3/4}\ \le\ M(\epsilon,g)\ \le\
+ c\min\{\epsilon^{2/5},\,\epsilon^{3/4}+\epsilon/g\}\ \le\ M(\epsilon,g)\ \le\
  C\min\{\epsilon^{2/5},\,\epsilon^{3/4}/g\}.
 \]
-Thus the order at each fixed gap is $\epsilon^{3/4}$. If corresponding contact times agree between systems, the second upper bound improves to $C\epsilon/g$. The first upper bound uses just one transit. All these claims are for the idealized deterministic error above.
+Thus the order at each fixed gap is $\epsilon^{3/4}$. If corresponding contact times agree between systems, the second upper bound improves to $C\epsilon/g$. The first upper bound uses just one transit. Pages 12--19 prove the second lower construction, completing the lower bound together with this page. All these claims are for the idealized deterministic error above.
 
 \subt{A common change of scale}
 Start with $I=1$, $k_1=1/8$, $k_2=k_1+3g/2$, $T=3/2$, $q=2/5$ for both transits. Multiply both sets of $(k,b,v)$ by $s=1-h$, $h>0$ small. The new parameters remain admissible uniformly in $g$. Indeed the new times follow continuously from $s^2z(t)^2=(1\pm sk)^2$ at simple roots, and $s\cdot3g/2$ lies in the required interval.
@@ -303,7 +304,7 @@ Since $w^{5/2}=\epsilon$, $\tau w(1+|\log w|)=O(\epsilon)$ and $\tau^2 w^{-1/2}=
 The absolute difference on the left is bounded below by $c|h|$, since $\nu=e^h\lambda$ and $\lambda$ stays in a compact positive interval below $1/2$. Absorbing the smaller term gives $|h|\le C\epsilon^{2/5}$, proving the theorem. \hfill$\square$
 
 \subt{Remaining gap}
-The two-transit estimate charges the full timing uncertainty before dividing by $g$. A common dilation does not suggest such an amplification. Conversely, matching a small change of radius by a change in the stellar profile would have to work along both chords, including after full entry. None of the estimates gives a sharp cost for doing so as the gap tends to zero.
+The two-transit estimate charges the full timing uncertainty before dividing by $g$. The construction in the supplement works with fixed contact times, and does not show whether such amplification can occur when fitting the unknown times.
 \page{11 \quad Checks and literature context}
 \includegraphics[width=\linewidth]{transit.png}
 
@@ -318,5 +319,159 @@ Aronson and Piskunov, \href{https://arxiv.org/abs/1803.05327v1}{arXiv:1803.05327
 
 Weiss and Petigura, \href{https://arxiv.org/abs/1908.05833v3}{arXiv:1908.05833}, investigate the observational tendency for similar sizes among Kepler planets in the same system. The present problem concerns conditioning for a pair of ideal observations. It makes no inference about that population.
 
-We have not located the joint modulus in these sources. The class, question and bounds in this note are our proposed formulation.
+We have not located the joint modulus in these sources. The joint modulus is our formulation. The supplement credits the reviewer's construction suggestion.
+\page{12 \quad A second family: hold both contacts fixed}
+\textbf{Added result.} Uniformly in $0<g\le1/32$ we have
+\[
+ M(\epsilon,g)\ \ge\ c\min\{\epsilon^{2/5},\epsilon/g\}
+\]
+even if corresponding contacts must agree. We thank the reviewer of
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9666#issuecomment-8111808380}{issue 9666}
+for suggesting a common fractional change of radii with a smoothed logarithmic correction. We give the construction and estimates here.
+
+Take $k=1/8$, $k_1=k$, $k_2=k+3g/2$ and replace each $k_j$ by $(1+h)k_j$ with $0<h\le 1/100$. Keep $T=3/2$ and $q=1/3$ for both, adjusting $b,v$ by page 1. Both gaps are admissible. Here $h$ is a fractional change of $k$, not the logarithmic change of $\lambda$ on pages 6--10. Use $F=\pi L$ and write
+\[
+ {\cal F}(s,y;f)=F_{s/(1+s)}(y;f),\qquad
+ A_s(y)=1+s-\sqrt{(1+s)^2-4sy}
+\]
+with $s$ now the actual planet radius. Only $0\le y\le9/8$ is needed. The depth sampled is at most $A_s(9/8)$; this is increasing in $s$ here, below $.42$ for $s\le.175$, and below $.30$ for $s\le1.01/8$.
+
+Choose
+\[
+ f(x)=41/48+\tfrac12\min(x,1/2),\quad x=1-\sqrt{1-\mu^2}.
+\]
+It has unit integral against $2(1-x)\dd x$ since the mean of $\min(x,1/2)$ is $7/24$. Its slope in $\mu$ is at most $\sqrt3/2$. It leaves room to perturb the depth slope on $0\le x<1/2$. The unsampled interval $(.43,.49)$ will allow renormalization.
+
+First we construct an integrable correction that gives the first curve \emph{exactly}, without yet imposing a slope bound. Then we repair the slope, and finally estimate the other transit.
+\page{13 \quad Aligning the two singularities}
+For a smooth depth profile $f$ on the sampled interval, the response has the following forms with smooth coefficients in the indicated coordinates and $s$:
+\[
+\begin{array}{ll}
+ y^{3/2} C(s,y),& y\ \text{near }0,\quad y\ge0,\\
+ D(s,y)+(1-y)_+^{3/2}E(s,y),& y\ \text{near }1.
+\end{array}
+\]
+Away from the contacts the response is smooth. For the first form use the kernel on page 3, substituting $x=A_s(y)t$. For the second, extend $f$ smoothly a short distance to negative depth. The full translated disk integral is smooth (the disk stays clear of the stellar center). Subtract the integral outside the star, from $A_s-2s$ to zero when $A_s<2s$. Rescaling this interval extracts $(2s-A_s)^{3/2}$ times a smooth function; $2s-A_s$ has a simple zero at $y=1$. The same arguments by rescaling the partial disk or translating the full disk apply away from the contacts. Fixed-order bounds depend on only finitely many smooth norms. In particular two radius derivatives at \emph{fixed} $y$ are uniformly bounded, including at both contacts.
+
+Set $l=(1+h)k$, $B=2l$ and $y_l^*(A)=A(2+2l-A)/(4l)$. For $0\le A\le .30$ put
+\[
+ G(A)={\cal F}(k,y_l^*(A);f)-{\cal F}(l,y_l^*(A);f).
+\]
+Here and below extend the disk formula a little beyond the observed $y$ range if needed: $y_l^*(.30)<1.18$ and the first-planet depths remain below $.32$. Since the contacts agree as functions of $y$, all smooth coefficients of this difference are $O(h)$ in each fixed smooth norm by the mean value theorem. In $A$ coordinates the forms are
+\[
+ A^{3/2}C_h(A),\qquad D_h(A)+(B-A)_+^{3/2} E_h(A).
+\]
+On closed regions separated from the two contacts the same $O(h)$ bounds hold for $G$ itself. We will solve $V_l^* c=G$, where $V_l^*c(A)={\cal F}(l,y_l^*(A);c)$.
+\page{14 \quad Inverting a smooth part of the disk kernel}
+Here is a local inverse used twice. On $a\le A\le d$ consider
+\[
+ Vc(A)=\int_a^A (A-x)^{1/2} H(A,x)c(x)\dd x,\qquad
+ {\cal D}G(x)=\frac2\pi\frac{\mathrm d^2}{\mathrm dx^2}
+             \int_a^x\frac{G(t)}{\sqrt{x-t}}\dd t ,
+\]
+where $H$ is smooth with $H(x,x)$ bounded below by a positive constant. For integrable $c$ we have almost everywhere
+\[
+ {\cal D}Vc(x)=H(x,x)c(x)+\int_a^x J(x,u)c(u)\dd u .
+\]
+Indeed, interchanging the integrals before differentiation gives a kernel
+\[
+ (x-u)\frac2\pi\int_0^1
+     \frac{\sqrt v}{\sqrt{1-v}} H(u+(x-u)v,u)\dd v .
+\]
+The integral including $2/\pi$ equals $H(u,u)$ at $x=u$. Two derivatives give the formula with a smooth kernel $J$. Thus the solution is
+\[
+ c(x)=\frac{{\cal D}G(x)}{H(x,x)}
+           +\int_a^x S(x,u){\cal D}G(u)\dd u
+\]
+for a smooth resolvent kernel, by the Volterra argument of pages 5--6.
+
+For the targets used here $G(a)=G'(a)=0$, $G''$ is integrable and $G'$ is absolutely continuous. Hence $\mathcal D G=(2/\pi)\int_a^x G''(t)/\sqrt{x-t}\dd t$ almost everywhere, by moving derivatives onto $G$. The inversion loses no affine term: the half-integrals of $Vc$ and $G$ and their first derivatives vanish at $a$ by the displayed formulas. Equality of second derivatives thus gives equality of half-integrals, which implies equality of the continuous targets by applying a second half-integral (the repeated kernel is $\pi$). All smooth bounds can be taken uniform over the compact parameter ranges used here.
+\page{15 \quad From the limb to the far side of the planet}
+For $0\le A\le .15$, the kernel of $V_l^*$ has the required form on the whole triangle $0\le x\le A$, since $2l\ge .25$. In the notation of page 3, $H=\sqrt{2l-A+x}\,J_{l/(1+l)}$. Invert $G$ there by page 14. The half-integral of $A^{3/2} C_h(A)$ is $x^2$ times a smooth function of size $O(h)$ in every fixed smooth norm, by rescaling. This representation of $G$ holds up to $.15$ by extending the coefficient away from zero. Thus the density is smooth, $O(h)$ in the same sense. Cut it off smoothly, retaining it up to $.10$ and making it zero from $.14$ on. Call this part $c_0$.
+
+The residual $G_1=G-V_l^*c_0$ vanishes on $[0,.10]$, and has the same inner form as $G$ with smooth $O(h)$ coefficients by page 13. Invert $G_1$ on $[.09,.30]$ with $a=.09$. Here $2l-A+x\ge .25-.30+.09=.04$, so there is again only the upper square root. The resulting $c_1$ vanishes up to $.10$, and extending by zero to the left gives $V_l^*(c_0+c_1)=G$ on the full interval. No inversion across a vanishing diagonal is used.
+
+\subt{Size of the inner singularity}
+Put $f_0=f(0)$ and write $\lambda_s=s/(1+s)$ and $\rho_s=s/(1-s)$. At outer contact we matched the $y^{3/2}$ coefficient, so $f_0+c_0(0)=f_0\lambda_k^2/\lambda_l^2$. The coefficient of $(1-y)_+^{3/2}$ in the residual at inner contact is
+\[
+ \frac{16}3 f_0\left(\frac{\lambda_k^2}{\lambda_l^2}\rho_l^2-\rho_k^2\right)>0 .
+\]
+It is comparable to $h$ since $\rho_s/\lambda_s=(1+s)/(1-s)$. In the depth coordinate it is multiplied by the positive factor $[(y_l^*)'(B)]^{3/2}$.
+\page{16 \quad A logarithm with the same coefficient on both sides}
+Write the singular part of $G_1(t)$ as $(B-t)_+^{3/2}E(t)$ with a smooth cutoff near $B$. After two derivatives, the only inverse square root is $(3/4)E(B)\mathbf1_{t<B}/\sqrt{B-t}$. More explicitly on $[a,.30]$,
+\[
+ G_1''(t)=D(t)+\tfrac34 E(B)\frac{\mathbf1_{t<B}}{\sqrt{B-t}}
+                     +(B-t)_+^{1/2}J_1(t),
+\]
+where $D,J_1$ are smooth with fixed-order norms $O(h)$; this follows by dividing $E(t)-E(B)$ by $t-B$. The singular integral in page 14 is exact:
+\[
+ \int_a^{\min(x,B)}\frac{\dd t}{\sqrt{(x-t)(B-t)}}
+ =2\log(\sqrt{x-a}+\sqrt{B-a})-\log|x-B|.
+\]
+For example differentiate the logarithm of $\sqrt{x-t}+\sqrt{B-t}$ in $t$.
+
+For $x$ near $B$, the half-integral of the last term of $G_1''$ is bounded by $Ch$. Its derivative is $O(h(1+|\log|x-B||))$: move the derivative to that term plus the lower endpoint contribution and use the same identity. The smooth part is harmless there, and near $a$ the full target is zero. Away from $B$ ordinary smooth bounds apply, splitting off the singularity if it is strictly inside the integral.
+
+Using the resolvent formula, with $c=c_0+c_1$, we have on either side of $B$
+\[
+ c(x)=-\frac{3 E(B)}{2\pi H(B,B)}\log|x-B|+O(h),\qquad
+ |c'(x)|\le C h/|x-B|.
+\]
+Indeed the integral term in the resolvent is $O(h)$ and its derivative costs at most $Ch(1+|\log|x-B||)$. Freezing the diagonal at $B$ costs $O(h)$ in value. The common coefficient matters for joining the two sides without a logarithmic penalty.
+\page{17 \quad Repairing the slope while retaining the mass}
+Extend $c$ linearly from its value at $.30$ to zero at $.40$ and by zero thereafter; the first planet never samples this extension. Fix a large constant $K$ and set $w=Kh$. Take $h$ small enough that $[B-w,B+w]$ lies inside $(.15,.30)$. In that interval replace $c$ by the line joining its endpoint values plus a multiple of $1-|x-B|/w$, choosing the multiple to keep the \emph{unweighted} depth integral unchanged. Call the result $c_w$.
+
+Both endpoint values differ by $O(h)$ from the common log term evaluated at distance $w$. The integral of the absolute deviation from that value is $O(hw)$, since $\int_0^w\log(w/t)\dd t=w$. Thus the tent coefficient is $O(h)$, and
+\[
+ \int(c_w-c)\dd x=0,\quad
+ \|c_w-c\|_1\le Chw,\quad
+ \|c_w'\|_\infty\le C h/w,\quad
+ \|c_w\|_3\le Ch .
+\]
+These estimates use absolute constants independent of large $K$ when $w$ is small. For the last one integrate the cube of $1+|\log|x-B||$. Also $\|c_w\|_\infty=O(h(1+|\log w|))$.
+
+Let $\psi$ be a fixed smooth bump supported in $(.43,.49)$ with $\int 2(1-x)\psi(x)\dd x=1$. Put
+\[
+ \delta f=c_w-\psi\int_0^1 2(1-x)c_w(x)\dd x,\qquad
+ \tilde f=f+\delta f .
+\]
+The bump coefficient is $O(h)$. Choose $K$ large, then $h$ small so that $|(\delta f)'|\le1/4$ almost everywhere. The normalized profile has slope in $[1/4,3/4]$ below depth $1/2$ and is constant above. Since $\dd x/\dd\mu\le\sqrt3$ on that first interval, both profiles obey the required Lipschitz and monotonicity constraints. Uniform smallness keeps the values in $[1/2,2]$.
+\page{18 \quad Controlling the second light curve}
+For $s$ between $k$ and $.175$ denote the page 3 kernel at fixed $y$ by $K_s(y,x)$, extended by zero outside its active interval. It is uniformly $1/2$-Hölder in depth: both positive-part square roots have this property, with smooth bounded remaining factors on the active region. In addition,
+\[
+ \|K_{s'}(y,\cdot)-K_s(y,\cdot)\|_{3/2}\le C|s'-s|
+                  \quad(0\le y\le9/8).
+\]
+Indeed $A_s(y)$ has bounded radius derivative. On the active interval the absolute radius derivative of the kernel is at most
+\[
+ C\left(1+(A_s-x)^{-1/2}+(2s-A_s+x)^{-1/2}\right).
+\]
+Its $L^{3/2}$ norm is bounded uniformly. There is no boundary atom: each moving square root vanishes at its boundary. Equivalently use the weak derivative of the translated positive-part square root and the product rule, then integrate in $s$. Smooth factors need only be extended to a small neighborhood of the compact active set. The estimate holds also at zero overlap.
+
+Define
+\[
+ R(s,y)={\cal F}((1+h)s,y;\tilde f)-{\cal F}(s,y;f),
+ \quad k\le s\le k+3g/2 .
+\]
+For $s=k$ only the smoothing error remains. Subtracting $K_l(y,B)$ by the zero mass of $c_w-c$ gives
+\[
+ |R(k,y)|\le C\sqrt w\,\|c_w-c\|_1\le C_K h^{5/2}.
+\]
+For the part with profile $f$ only, the difference $\mathcal F((1+h)s,y;f)-\mathcal F(s,y;f)$ has radius derivative $O(h)$ by page 13. For the part with $\delta f$, use the kernel estimate above and $\|\delta f\|_3\le Ch$. Hence $|R(k_2,y)-R(k,y)|\le Chg$. This covers all observed times: outside the contacts both curves vanish. The normalization adjustment has no direct photometric effect.
+\page{19 \quad Consequences and remaining upper bound}
+Now take $h=c_0\min\{\epsilon^{2/5},\epsilon/g\}$ with $c_0>0$ sufficiently small after choosing $K$. Page 18 bounds the two fractional flux discrepancies by $\epsilon$. The first radius moves by $h/8$. This proves the lower bound of page 12. Together with pages 5--10 this determines the entire modulus under the added constraint of matching contacts:
+\[
+ M_{\rm matched}(\epsilon,g)\asymp\min\{\epsilon^{2/5},\epsilon/g\}.
+\]
+For arbitrary allowed trajectories page 2 gives a separate example of size $c\epsilon^{3/4}$. Taking the larger of the two lower bounds, using $\epsilon^{3/4}\le\epsilon^{2/5}$, yields
+\[
+ M(\epsilon,g)\ge c\min\{\epsilon^{2/5},\epsilon^{3/4}+\epsilon/g\}.
+\]
+For $g\le\epsilon^{3/5}$ the single-transit estimate already matches this. For $\epsilon^{3/5}\le g\le1/32$ we have $\epsilon/g\le\epsilon^{2/5}$ and thus the minimum is comparable with the sum. The only question left is the uniform upper bound in that range, with the contacts free to vary:
+\[
+ \boxed{M(\epsilon,g)\ \le\ C(\epsilon^{3/4}+\epsilon/g)\ ?}
+\]
+
+\subt{Independent checks}
+The supplement includes algebraic checks of the two depth windows, the normalized base profile, contact coefficient, inverse and smoothing identities, and error exponents. Independent quadrature compares the half-integral with its exact logarithm from both sides, checks the two contact coefficients using the disk geometry, and tests the smoothed singularity against the moving ring kernel. These are local diagnostics, not numerical assertions of uniform inversion or of the missing upper bound.
 \end{document}
